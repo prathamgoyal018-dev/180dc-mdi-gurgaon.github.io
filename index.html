@@ -23,7 +23,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
 </head>
 <body>
 <div id="loading"><span>180 Degrees Consulting · MDI Gurgaon</span></div>
-<iframe id="site" src="./site-content.html" title="180 Degrees Consulting, MDI Gurgaon"></iframe>
+<iframe id="site" src="./site-content.html?v=team-layout-20261224" title="180 Degrees Consulting, MDI Gurgaon"></iframe>
 <script>
 (function(){
   var frame=document.getElementById("site");
@@ -34,6 +34,32 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
       var hero=doc.getElementById("heroCta");
       if(hero){
         hero.innerHTML='<a href="#contact" class="btn green">Partner with us <span class="arw">→</span></a><a href="#approach" class="btn ghost">Our approach</a>';
+      }
+      var people=doc.querySelector(".people");
+      if(people){
+        var peopleOrder=[
+          "Aayush Banka","Pratham Goyal","Arnima Sharma","Sarthak Moudgil",
+          "Divya Goyal","Aditya Ved Narayan","Abhishek Upadhyay","Rajvi Soni",
+          "Samanvay Pandey","Disha Khandelwal","Rithima Kant","Swastik Bagria",
+          "Himanshi Arora","Your name here"
+        ];
+        peopleOrder.forEach(function(name){
+          var cards=people.querySelectorAll(".person");
+          var card=Array.prototype.find.call(cards,function(item){
+            var label=item.querySelector(".pn");
+            return label && label.textContent.trim()===name;
+          });
+          if(card) people.appendChild(card);
+        });
+        var swastik=Array.prototype.find.call(people.querySelectorAll(".person"),function(item){
+          var label=item.querySelector(".pn");
+          return label && label.textContent.trim()==="Swastik Bagria";
+        });
+        if(swastik){
+          var role=swastik.querySelector(".pr");
+          if(role) role.textContent="Senior Consultant";
+          swastik.classList.remove("lead-person");
+        }
       }
       frame.style.visibility="visible";
       if(loading) loading.remove();
